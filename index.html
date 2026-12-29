@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Yizhuo Ethan Di — Design &amp; AI Research</title>
+  <meta name="description" content="Yizhuo Ethan Di, Applied Scientist at Microsoft. Selected work in computational design, robotic fabrication, AI agents, and reinforcement learning.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" as="image" href="assets/design/printing.webp">
+  <link rel="preload" as="image" href="assets/research/astra-poster.webp">
+  <link rel="stylesheet" href="assets/fonts/serif.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/fonts/research.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  </svg>
+  <header>
+    <h1>Yizhuo Ethan Di</h1>
+    <div id="about" role="region" aria-label="About">
+      <p>I came to AI by way of architecture. At Tongji University, I started out drawing floor plans and building scale models. Then I discovered architectural robotics and became fascinated by how people use code to work with robotic arms.</p>
+      <p>That curiosity took me to Carnegie Mellon University to study computational design. At CMU, I began looking at human–robot interaction from the other side. Could a robot learn from the person working alongside it? That question drew me into AI. I began exploring how reinforcement learning and neural networks could help robots adapt to human feedback.</p>
+      <p>I later started experimenting with large language models. For my master’s thesis, I built BlenderAgent, an AI agent that lets designers edit 3D scenes by describing what they want to change.</p>
+      <p>I found my footing as an AI researcher through my work with CMU’s <a href="https://www.infini-ai-lab.cmu.edu/" target="_blank" rel="noopener">InfiniAI Lab</a>. Together, we’ve been building systems for asynchronous reinforcement learning and studying how AI agents can improve through experience.</p>
+      <p>Today, I’m an Applied Scientist in the <a href="https://microsoftnewengland.com/maidap/" target="_blank" rel="noopener">Microsoft AI Development Acceleration Program (MAIDAP)</a>. It’s a two-year rotational program that lets me work with teams across Microsoft on a mix of AI research and product development.</p>
+      <p>I feel lucky to have studied and worked in both architecture, one of humanity’s oldest disciplines, and AI, one of its newest frontiers. If something here catches your eye, feel free to <a href="https://www.linkedin.com/in/yizhuo-di-1b681730a/" target="_blank" rel="noopener">reach out</a>.</p>
+    </div>
+    <nav aria-label="Profiles">
+      <a href="https://www.linkedin.com/in/yizhuo-di-1b681730a/" target="_blank" rel="noopener">LinkedIn <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+      <a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user=Utkf7scAAAAJ" target="_blank" rel="noopener">Google Scholar <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+    </nav>
+    <button id="contact" aria-haspopup="dialog">Contact <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button>
+    <div id="news" role="region" aria-labelledby="news-title">
+      <h2 id="news-title">News</h2>
+      <ul>
+        <li><time datetime="2026-12">Dec 2026</time><span><a href="https://infini-ai-lab.github.io/ServeLearnBench/" target="_blank" rel="noopener">ServeLearnBench</a> was accepted to ICLR&nbsp;2027.</span></li>
+        <li><time datetime="2026-10">Oct 2026</time><span><a href="https://infini-ai-lab.github.io/astraflow/" target="_blank" rel="noopener">AstraFlow</a> was accepted to NeurIPS&nbsp;2026.</span></li>
+        <li><time datetime="2026-10">Oct 2026</time><span>We released <a href="https://infini-ai-lab.github.io/hermit/" target="_blank" rel="noopener">Hermit</a>, an open-source framework that helps AI agents learn from feedback.</span></li>
+      </ul>
+    </div>
+  </header>
+  <main>
+    <section id="research" aria-labelledby="research-title">
+      <div class="copy">
+        <h2 id="research-title">AI Researcher</h2>
+        <p>Reinforcement learning, <span>self-improving agents</span>, AI systems</p>
+        <div class="actions">
+          <a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user=Utkf7scAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        </div>
+      </div>
+    </section>
+    <section id="design" aria-labelledby="design-title">
+      <div class="copy">
+        <h2 id="design-title">Designer</h2>
+        <p>Architecture, computational design, robotic fabrication</p>
+        <div class="actions">
+          <a href="output/pdf/Yizhuo-Ethan-Di-Selected-Works.pdf" download aria-label="Download full design portfolio, PDF, 12 MB">Portfolio PDF</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog aria-labelledby="detail-title">
+    <div class="dialog-bar">
+      <span class="label"></span>
+      <button class="circle" id="dismiss" aria-label="Close" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <article></article>
+  </dialog>
+</body>
+</html>

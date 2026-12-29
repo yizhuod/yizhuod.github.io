@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Zip-Bending Wood Structure — Yizhuo Ethan Di</title>
+  <meta name="description" content="How can a flat strip of wood become a curved support without carving the entire shape out of a solid block? I designed pairs of strips with interlocking teeth. Pressing the teeth together bends the wood into a predetermined curve.">
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../assets/fonts/serif.css">
+  <link rel="stylesheet" href="project.css">
+  <script src="reader.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="home" href="../index.html">Yizhuo Ethan Di</a>
+    <a href="../output/pdf/Yizhuo-Ethan-Di-Selected-Works.pdf" download>Portfolio PDF</a>
+  </header>
+  <main id="start">
+    <section class="intro">
+      <div>
+        <div class="eyebrow">03 / Tongji University · 2023</div>
+        <h1>Zip-Bending Wood Structure</h1>
+        <p>How can a flat strip of wood become a curved support without carving the entire shape out of a solid block? I designed pairs of strips with interlocking teeth. Pressing the teeth together bends the wood into a predetermined curve.</p>
+        <p class="credits">Individual project · Instructor: Xiang Wang · Fabrication assistance from Zihan Xue, Xu Liu, and Jiarui Jiang</p>
+      </div>
+      <figure>
+        <img src="../assets/design/zip.webp" alt="Angled teeth cut across a strip of wood.">
+        <figcaption>The cuts in the flat stock encode its final curvature.</figcaption>
+      </figure>
+    </section>
+    <nav class="contents" aria-label="Project chapters" id="contents">
+      <h2>In this project</h2>
+      <ol>
+        <li><a href="#chapter-1"><span>01</span>Design question</a></li>
+        <li><a href="#chapter-2"><span>02</span>Geometry</a></li>
+        <li><a href="#chapter-3"><span>03</span>Fabrication</a></li>
+        <li><a href="#chapter-4"><span>04</span>Measurement</a></li>
+      </ol>
+    </nav>
+    <div class="reading-bar"><a href="#contents">Contents</a><span aria-hidden="true"></span><a href="#start">Top</a></div>
+    <section class="chapter" id="chapter-1">
+      <div class="chapter-intro">
+        <div>
+          <div class="eyebrow">01 / Design question</div>
+          <h2>Making curvature from flat stock</h2>
+        </div>
+        <div>
+          <p>A thick block of wood can be milled down to a curved shape, but much of the block ends up as waste. I started with two thin layers and asked how much of the geometry could be built into their meeting faces.</p>
+          <p>When one set of teeth fits into the other, the angles of the cuts guide the strips into a bend. I used the curved legs of a table to test the idea at furniture scale.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <a href="../assets/design/plates/22.webp" aria-label="Enlarge design question plate">
+          <img src="../assets/design/plates/22-small.webp" srcset="../assets/design/plates/22-small.webp 1100w, ../assets/design/plates/22.webp 2800w" sizes="(min-width: 1650px) 1500px, 91vw" loading="lazy" width="2800" height="1980" alt="The complete workflow from surface geometry to fabrication and laser scanning.">
+        </a>
+        <figcaption><span>The complete workflow from surface geometry to fabrication and laser scanning.</span><a href="../assets/design/plates/22.webp">Enlarge</a></figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="chapter-2">
+      <div class="chapter-intro">
+        <div>
+          <div class="eyebrow">02 / Geometry</div>
+          <h2>Which surfaces can unfold?</h2>
+        </div>
+        <div>
+          <p>I studied surfaces that can be laid flat without stretching. A simple paper model helped me compare how a strip bends as the direction of its straight ruling lines changes.</p>
+          <p>In Grasshopper I varied the guiding curve and the position of the rulings. The resulting family of surfaces let me choose forms that could be cut from flat stock and still meet the tabletop and floor.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <a href="../assets/design/plates/23.webp" aria-label="Enlarge geometry plate">
+          <img src="../assets/design/plates/23-small.webp" srcset="../assets/design/plates/23-small.webp 1100w, ../assets/design/plates/23.webp 2800w" sizes="(min-width: 1650px) 1500px, 91vw" loading="lazy" width="2800" height="1980" alt="Developable surface studies, parameter variations, and the geometry of the table supports.">
+        </a>
+        <figcaption><span>Developable surface studies, parameter variations, and the geometry of the table supports.</span><a href="../assets/design/plates/23.webp">Enlarge</a></figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="chapter-3">
+      <div class="chapter-intro">
+        <div>
+          <div class="eyebrow">03 / Fabrication</div>
+          <h2>Three passes through the wood</h2>
+        </div>
+        <div>
+          <p>I unfolded each curved layer and used the flat pattern to calculate the grooves. In the first pass, an upright cutter removed material to the required depth.</p>
+          <p>The second pass opened each groove at an angle. A finishing pass refined the faces that meet when the two layers engage. I then joined and clamped the layers to form the curved supports.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <a href="../assets/design/plates/24.webp" aria-label="Enlarge fabrication plate">
+          <img src="../assets/design/plates/24-small.webp" srcset="../assets/design/plates/24-small.webp 1100w, ../assets/design/plates/24.webp 2800w" sizes="(min-width: 1650px) 1500px, 91vw" loading="lazy" width="2800" height="1980" alt="Unrolling the zip layers and programming rough, intermediate, and finishing cuts.">
+        </a>
+        <figcaption><span>Unrolling the zip layers and programming rough, intermediate, and finishing cuts.</span><a href="../assets/design/plates/24.webp">Enlarge</a></figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="chapter-4">
+      <div class="chapter-intro">
+        <div>
+          <div class="eyebrow">04 / Measurement</div>
+          <h2>Where the built curve differs</h2>
+        </div>
+        <div>
+          <p>I laser-scanned the assembled prototype and compared its point cloud with the initial model. The two profiles below show local differences of 120 mm and 80 mm.</p>
+          <p>The inner and outer layers travel different distances through a bend. Wood fibers also resist the target curve. With few reference points during assembly, small errors in positioning added another source of variation.</p>
+        </div>
+      </div>
+      <div class="details"><img loading="lazy" src="../assets/design/table.webp" alt="The finished table with curved wooden legs."><img loading="lazy" src="../assets/design/curvature.webp" alt="Detail of the interlocking teeth in the bent wood."></div>
+      <figure class="plate">
+        <a href="../assets/design/plates/25.webp" aria-label="Enlarge measurement plate">
+          <img src="../assets/design/plates/25-small.webp" srcset="../assets/design/plates/25-small.webp 1100w, ../assets/design/plates/25.webp 2800w" sizes="(min-width: 1650px) 1500px, 91vw" loading="lazy" width="2800" height="1980" alt="Laser scan and profile comparisons alongside the assembled table, curved edge, and flat strip.">
+        </a>
+        <figcaption><span>Laser scan and profile comparisons alongside the assembled table, curved edge, and flat strip.</span><a href="../assets/design/plates/25.webp">Enlarge</a></figcaption>
+      </figure>
+    </section>
+  </main>
+  <footer>
+    <a href="../index.html">All work</a>
+    <a href="non-planar-printing.html">Next project</a>
+  </footer>
+  <dialog aria-label="Full-size drawing">
+    <div class="viewer-bar">
+      <span></span>
+      <button class="zoom" type="button">Zoom in</button>
+      <button class="close" type="button" autofocus>Close</button>
+    </div>
+    <div class="viewport" tabindex="0"><img alt=""></div>
+  </dialog>
+</body>
+</html>

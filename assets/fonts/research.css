@@ -1,0 +1,48 @@
+/* Latin WOFF2 files from Fontsource. Each family ships with its own OFL notice. */
+@font-face {
+  font-family: "Saira Extra Condensed";
+  src: url("saira-extra-condensed.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root:not([data-research]), [data-research="saira"] {
+  --sans: "Saira Extra Condensed", "Arial Narrow", sans-serif;
+  --scale: 1.32;
+  --tracking: -.012em;
+  --weight: 400;
+  --keyword-scale: 1.22;
+}
+
+#research-title { scroll-margin-top: var(--pad-top); }
+
+/* Keep the same vertical rhythm across faces without stretching the glyphs. */
+:root:not([data-research="original"]) :is(#research-title, #research .copy p, #research .item-title),
+.specimen {
+  font-family: var(--sans);
+  font-weight: var(--weight);
+  font-synthesis: none;
+}
+:root:not([data-research="original"]) #research-title, .specimen .display {
+  font-size: calc(var(--title) * var(--scale));
+  line-height: calc(var(--title) * 1.01);
+  letter-spacing: var(--tracking);
+  margin-left: -.035em;
+  white-space: nowrap;
+}
+:root:not([data-research="original"]) #research .copy p, .specimen .text {
+  font-size: calc(var(--intro) * var(--keyword-scale));
+  line-height: calc(var(--intro) * 1.4);
+  letter-spacing: 0;
+  max-width: 15em;
+  text-wrap: balance;
+}
+:root:not([data-research="original"]) #research .item-title, .specimen .project {
+  font-size: calc(1em * var(--keyword-scale));
+  line-height: 1.2;
+  letter-spacing: -.005em;
+}
+@media (max-width: 760px) {
+  :root:not([data-research="original"]) #research-title { --title: min(11.8vw, 80px); }
+}
+

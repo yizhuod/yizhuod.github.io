@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Non-Planar Robotic 3D Printing — Yizhuo Ethan Di</title>
+  <meta name="description" content="Most 3D printers build an object in flat layers. For a branching column, those layers leave the nozzle jumping between separate parts of the print. I wanted to find a path that followed the fork itself.">
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../assets/fonts/serif.css">
+  <link rel="stylesheet" href="project.css">
+  <script src="reader.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="home" href="../index.html">Yizhuo Ethan Di</a>
+    <a href="../output/pdf/Yizhuo-Ethan-Di-Selected-Works.pdf" download>Portfolio PDF</a>
+  </header>
+  <main id="start">
+    <section class="intro">
+      <div>
+        <div class="eyebrow">01 / Tongji University · 2023</div>
+        <h1>Non-Planar Robotic 3D Printing</h1>
+        <p>Most 3D printers build an object in flat layers. For a branching column, those layers leave the nozzle jumping between separate parts of the print. I wanted to find a path that followed the fork itself.</p>
+        <p class="credits">Individual project · Instructor: Xiang Wang</p>
+      </div>
+      <figure>
+        <img src="../assets/design/printing.webp" alt="A translucent lattice rests on a branching, 3D-printed column.">
+        <figcaption>A single-shell support with a lightweight lattice above it.</figcaption>
+      </figure>
+    </section>
+    <nav class="contents" aria-label="Project chapters" id="contents">
+      <h2>In this project</h2>
+      <ol>
+        <li><a href="#chapter-1"><span>01</span>Printing beyond flat layers</a></li>
+        <li><a href="#chapter-2"><span>02</span>Surface geometry</a></li>
+        <li><a href="#chapter-3"><span>03</span>Interpolation</a></li>
+        <li><a href="#chapter-4"><span>04</span>Path planning</a></li>
+        <li><a href="#chapter-5"><span>05</span>Simulation</a></li>
+        <li><a href="#chapter-6"><span>06</span>Hardware</a></li>
+        <li><a href="#chapter-7"><span>07</span>Fabrication</a></li>
+        <li><a href="#chapter-8"><span>08</span>Structural design</a></li>
+        <li><a href="#chapter-9"><span>09</span>Architectural study</a></li>
+        <li><a href="#chapter-10"><span>10</span>Prototypes</a></li>
+      </ol>
+    </nav>
+    <div class="reading-bar"><a href="#contents">Contents</a><span aria-hidden="true"></span><a href="#start">Top</a></div>
+    <section class="chapter" id="chapter-1">
+      <div class="chapter-intro">
+        <div>
+          <div class="eyebrow">01 / Printing beyond flat layers</div>
+          <h2>A path from base to rim</h2>
+        </div>
+        <div>
+          <p>A branching shell can have one opening at its base and several at the top. I used those openings to define the start and end of a print. A robot can tilt the nozzle as it moves, so each layer can follow the surface of the part.</p>
+          <p>I developed the workflow in Grasshopper, then tested the paths on two six-axis robots. I wanted to see how far the process could carry a continuous bead of material through a change in topology.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <a href="../assets/design/plates/4.webp" aria-label="Enlarge printing beyond flat layers plate">
+          <img src="../assets/design/plates/4-small.webp" srcset="../assets/design/plates/4-small.webp 1100w, ../assets/design/plates/4.webp 2800w" sizes="(min-width: 1650px) 1500px, 91vw" loading="lazy" width="2800" height="1980" alt="Workflow from the input surface to physical tests in porcelain and PETG.">
+        </a>
+        <figcaption><span>Workflow from the input surface to physical tests in porcelain and PETG.</span><a href="../assets/design/plates/4.webp">Enlarge</a></figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="chapter-2">
+      <div class="chapter-intro">
+        <div>
+          <div class="eyebrow">02 / Surface geometry</div>
+          <h2>Measuring across the mesh</h2>
+        </div>
+        <div>
+          <p>I converted the surface into triangles and remeshed it so the edges were close to the intended layer height. That gave me a more even set of sample points along the shell.</p>
+          <p>For each vertex, I measured the shortest distance along the mesh to the lower and upper boundaries. The ratio between those distances locates the vertex between the two ends.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <a href="../assets/design/plates/5.webp" aria-label="Enlarge surface geometry plate">
+          <img src="../assets/design/plates/5-small.webp" srcset="../assets/design/plates/5-small.webp 1100w, ../assets/design/plates/5.webp 2800w" sizes="(min-width: 1650px) 1500px, 91vw" loading="lazy" width="2800" height="1980" alt="Boundary extraction, geodesic distance fields, and the selection of edges crossed by a layer.">
+        </a>
+        <figcaption><span>Boundary extraction, geodesic distance fields, and the selection of edges crossed by a layer.</span><a href="../assets/design/plates/5.webp">Enlarge</a></figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="chapter-3">
+      <div class="chapter-intro">
+        <div>
+          <div class="eyebrow">03 / Interpolation</div>
+          <h2>Drawing each layer</h2>
+        </div>
+        <div>
+          <p>A layer crosses a mesh edge when its endpoints lie on opposite sides of the target value. I interpolated along each selected edge to find the crossing point.</p>
+          <p>I then traced neighboring edges in depth-first order. When the shell split into multiple branches, I separated the connected groups of points into individual contours.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <a href="../assets/design/plates/6.webp" aria-label="Enlarge interpolation plate">
+          <img src="../assets/design/plates/6-small.webp" srcset="../assets/design/plates/6-small.webp 1100w, ../assets/design/plates/6.webp 2800w" sizes="(min-width: 1650px) 1500px, 91vw" loading="lazy" width="2800" height="1980" alt="Edge crossings and the resulting contours on shells with different branching patterns.">
+        </a>
+        <figcaption><span>Edge crossings and the resulting contours on shells with different branching patterns.</span><a href="../assets/design/plates/6.webp">Enlarge</a></figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="chapter-4">
+      <div class="chapter-intro">
+        <div>
+          <div class="eyebrow">04 / Path planning</div>
+          <h2>Following the fork</h2>
+        </div>
+        <div>
+          <p>The robot must finish a supporting layer before printing the one above it. I represented each contour as a node and each permitted printing order as a directed connection.</p>
+          <p>A minimum path cover groups the contours into as few continuous runs as possible. At a fork, the robot can follow one branch upward, then return to the point where the other branch starts.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <a href="../assets/design/plates/7.webp" aria-label="Enlarge path planning plate">
+          <img src="../assets/design/plates/7-small.webp" srcset="../assets/design/plates/7-small.webp 1100w, ../assets/design/plates/7.webp 2800w" sizes="(min-width: 1650px) 1500px, 91vw" loading="lazy" width="2800" height="1980" alt="From disconnected contours to an ordered set of continuous toolpaths.">
+        </a>
+        <figcaption><span>From disconnected contours to an ordered set of continuous toolpaths.</span><a href="../assets/design/plates/7.webp">Enlarge</a></figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="chapter-5">
+      <div class="chapter-intro">
+        <div>
+          <div class="eyebrow">05 / Simulation</div>
+          <h2>Making room for the nozzle</h2>
+        </div>
+        <div>
+          <p>A path that works for the tip of the nozzle can still put the body of the extruder into the print. I modeled the nozzle as a cone and adjusted its orientation relative to the preceding layer.</p>
+          <p>I checked the motion in KUKA|prc before fabrication. The simulations also let me compare travel speed, the support between neighboring layers, and an option for printing double walls.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <a href="../assets/design/plates/8.webp" aria-label="Enlarge simulation plate">
+          <img src="../assets/design/plates/8-small.webp" srcset="../assets/design/plates/8-small.webp 1100w, ../assets/design/plates/8.webp 2800w" sizes="(min-width: 1650px) 1500px, 91vw" loading="lazy" width="2800" height="1980" alt="Nozzle orientation, wall thickness, robot kinematics, and velocity along the path.">
+        </a>
+        <figcaption><span>Nozzle orientation, wall thickness, robot kinematics, and velocity along the path.</span><a href="../assets/design/plates/8.webp">Enlarge</a></figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="chapter-6">
+      <div class="chapter-intro">
+        <div>
+          <div class="eyebrow">06 / Hardware</div>
+          <h2>Two materials, two setups</h2>
+        </div>
+        <div>
+          <p>I tested Dehua porcelain clay and PETG SK 2012 on a KUKA Agilus KR 6 R900 and a KR 60 HA. Their different extrusion setups made layer height and delivery rate part of the path design.</p>
+          <p>For clay, compressed air fed material to a screw extruder. The section drawing shows how the auger, housing, and nozzle fit together.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <a href="../assets/design/plates/9.webp" aria-label="Enlarge hardware plate">
+          <img src="../assets/design/plates/9-small.webp" srcset="../assets/design/plates/9-small.webp 1100w, ../assets/design/plates/9.webp 2800w" sizes="(min-width: 1650px) 1500px, 91vw" loading="lazy" width="2800" height="1980" alt="Robot reach, pneumatic supply, nozzle dimensions, and an exploded view of the ceramic extruder.">
+        </a>
+        <figcaption><span>Robot reach, pneumatic supply, nozzle dimensions, and an exploded view of the ceramic extruder.</span><a href="../assets/design/plates/9.webp">Enlarge</a></figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="chapter-7">
+      <div class="chapter-intro">
+        <div>
+          <div class="eyebrow">07 / Fabrication</div>
+          <h2>At the robot</h2>
+        </div>
+        <div>
+          <p>The most revealing moment in a test was the transition from one hollow trunk to two smaller branches. The arm had to change its orientation while keeping the fresh bead in contact with the previous one.</p>
+          <p>These photographs follow the print from the extruder to the completed fork. The ridges on the surface record the direction of each pass.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <a href="../assets/design/plates/10.webp" aria-label="Enlarge fabrication plate">
+          <img src="../assets/design/plates/10-small.webp" srcset="../assets/design/plates/10-small.webp 1100w, ../assets/design/plates/10.webp 2800w" sizes="(min-width: 1650px) 1500px, 91vw" loading="lazy" width="2800" height="1980" alt="The robot, extrusion tests, and successive stages of a branching print.">
+        </a>
+        <figcaption><span>The robot, extrusion tests, and successive stages of a branching print.</span><a href="../assets/design/plates/10.webp">Enlarge</a></figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="chapter-8">
+      <div class="chapter-intro">
+        <div>
+          <div class="eyebrow">08 / Structural design</div>
+          <h2>Finding the shape of a support</h2>
+        </div>
+        <div>
+          <p>I started with loads and support points, then used topology optimization and graphic statics to explore how a column could divide as it approached a canopy.</p>
+          <p>The small physical studies made the structural diagrams easier to compare. I divided the larger proposal into parts that could be fabricated and assembled.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <a href="../assets/design/plates/11.webp" aria-label="Enlarge structural design plate">
+          <img src="../assets/design/plates/11-small.webp" srcset="../assets/design/plates/11-small.webp 1100w, ../assets/design/plates/11.webp 2800w" sizes="(min-width: 1650px) 1500px, 91vw" loading="lazy" width="2800" height="1980" alt="Load cases, changes in the form diagram, and prototype studies under light.">
+        </a>
+        <figcaption><span>Load cases, changes in the form diagram, and prototype studies under light.</span><a href="../assets/design/plates/11.webp">Enlarge</a></figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="chapter-9">
+      <div class="chapter-intro">
+        <div>
+          <div class="eyebrow">09 / Architectural study</div>
+          <h2>A canopy at room scale</h2>
+        </div>
+        <div>
+          <p>The plan and section place the supports in an occupied space. The columns spread out overhead, leaving room to walk underneath and openings for light between adjacent spans.</p>
+          <p>The two renderings show how the density of the lattice changes the light on the walls and floor.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <a href="../assets/design/plates/12.webp" aria-label="Enlarge architectural study plate">
+          <img src="../assets/design/plates/12-small.webp" srcset="../assets/design/plates/12-small.webp 1100w, ../assets/design/plates/12.webp 2800w" sizes="(min-width: 1650px) 1500px, 91vw" loading="lazy" width="2800" height="1980" alt="Interior views, plan, and section. The original drawings are at 1:200.">
+        </a>
+        <figcaption><span>Interior views, plan, and section. The original drawings are at 1:200.</span><a href="../assets/design/plates/12.webp">Enlarge</a></figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="chapter-10">
+      <div class="chapter-intro">
+        <div>
+          <div class="eyebrow">10 / Prototypes</div>
+          <h2>Two ways to span</h2>
+        </div>
+        <div>
+          <p>The final models set two related geometries side by side. The tall, narrow support reaches up to an inclined lattice. The lower one opens into a broad fork over a shorter distance.</p>
+          <p>Light passing through the canopy reveals the contrast between its open grid and the closely spaced layers of the support below.</p>
+        </div>
+      </div>
+      <figure class="plate">
+        <a href="../assets/design/plates/13.webp" aria-label="Enlarge prototypes plate">
+          <img src="../assets/design/plates/13-small.webp" srcset="../assets/design/plates/13-small.webp 1100w, ../assets/design/plates/13.webp 2800w" sizes="(min-width: 1650px) 1500px, 91vw" loading="lazy" width="2800" height="1980" alt="The two fabricated models photographed together.">
+        </a>
+        <figcaption><span>The two fabricated models photographed together.</span><a href="../assets/design/plates/13.webp">Enlarge</a></figcaption>
+      </figure>
+    </section>
+  </main>
+  <footer>
+    <a href="../index.html">All work</a>
+    <a href="material-irregularity.html">Next project</a>
+  </footer>
+  <dialog aria-label="Full-size drawing">
+    <div class="viewer-bar">
+      <span></span>
+      <button class="zoom" type="button">Zoom in</button>
+      <button class="close" type="button" autofocus>Close</button>
+    </div>
+    <div class="viewport" tabindex="0"><img alt=""></div>
+  </dialog>
+</body>
+</html>

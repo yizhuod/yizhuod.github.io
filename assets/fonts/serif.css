@@ -1,0 +1,9 @@
+/* Unmodified Latin variable fonts from Fontsource. The OFL files ship here. */
+@font-face {
+  font-family: "EB Garamond";
+  src: url("eb-garamond.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+:root, [data-type="garamond"] { --serif: "EB Garamond", Georgia, serif; }
