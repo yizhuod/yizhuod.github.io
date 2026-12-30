@@ -182,12 +182,16 @@ topButton.textContent = "Back to top";
 topButton.href = "#top";
 document.querySelector("#design .closing").append(topButton);
 
+const contactEmail = "yzd102356@gmail.com";
 const profiles = Object.fromEntries(
   Array.from(document.querySelectorAll("header nav a"), link => [link.textContent.trim(), link.href])
 );
 document.querySelector("#contact").onclick = () => openReader("Contact", "Get in touch",
-  `<p>For questions about my design work, research, or open-source projects, send me a message on LinkedIn.</p>
-  <div class="profiles">${linkList(profiles)}</div>`);
+  `<p>For questions about my design work, research, or open-source projects, email me or message me on LinkedIn.</p>
+  <div class="profiles">
+    <a href="mailto:${contactEmail}">${contactEmail}</a>
+    ${linkList(profiles)}
+  </div>`);
 dismiss.onclick = () => reader.close();
 reader.addEventListener("click", event => {
   if (event.target !== reader) return;
